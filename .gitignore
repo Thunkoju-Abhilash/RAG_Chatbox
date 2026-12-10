@@ -13,3 +13,4 @@ Thumbs.db
 *.log
 *.tmp
 chat_history.db
+vectorstore/
