@@ -305,6 +305,10 @@ def answer_with_sources(vectorstore, question, history):
         llm = ChatGroq(model=GROQ_MODEL, temperature=0, api_key=api_key)
         response = (prompt | llm).invoke({"question": question, "history": history, "context": context})
         answer = response.content if isinstance(response.content, str) else ""
+
+        # Normalize citation brackets
+        answer = answer.replace("【", "[").replace("】", "]")
+        answer = answer.replace("［", "[").replace("］", "]")
         citations = {int(x) for x in re.findall(r"\[(\d+)\]", answer)}
         if citations and citations.issubset(set(range(1, len(ranked)+1))) and NO_ANSWER.lower() not in answer.lower():
             result["answer"] = answer
